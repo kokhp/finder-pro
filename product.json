@@ -1,0 +1,52 @@
+{
+  "name": "FinderPro",
+  "slug": "finder-pro",
+  "tagline": "The powerful macOS file manager that Finder should have been",
+  "description": "Ask HN: Anyone else frustrated with current macOS file manager solutions?",
+  "category": "BETTER_ALTERNATIVE",
+  "total_score": 143.8,
+  "pain_point": "macOS Finder lacks dual-pane views, batch renaming, tabs, and advanced file operations that power users need daily",
+  "target_audience": "Developers and small teams",
+  "competitors": [],
+  "competitive_gaps": [],
+  "features": [
+    {
+      "name": "User Authentication",
+      "description": "Email/password and OAuth login",
+      "layer": 0,
+      "priority": "critical",
+      "acceptance_criteria": [
+        "User can sign up",
+        "User can log in with Google OAuth",
+        "Sessions persist"
+      ]
+    },
+    {
+      "name": "Core Dashboard",
+      "description": "Main interface for the primary feature",
+      "layer": 1,
+      "priority": "critical",
+      "acceptance_criteria": [
+        "Dashboard loads with user data",
+        "Key actions accessible",
+        "Responsive layout"
+      ]
+    },
+    {
+      "name": "Settings & Profile",
+      "description": "User preferences and account management",
+      "layer": 2,
+      "priority": "high",
+      "acceptance_criteria": [
+        "Can update profile",
+        "Can change preferences",
+        "Can delete account"
+      ]
+    }
+  ],
+  "monetization_mode": "free",
+  "keywords": [],
+  "subreddits": [],
+  "color_primary": "#2563EB",
+  "color_secondary": "#1E40AF"
+}

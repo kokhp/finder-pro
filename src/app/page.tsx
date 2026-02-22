@@ -2,6 +2,32 @@ import Link from 'next/link';
 import { product } from '@/config/product';
 
 export default function LandingPage() {
+  const defaultProblem = {
+    headline: 'Finder isn’t built for power users',
+    points: [
+      'No dual-pane navigation for fast cross-folder moves',
+      'Batch renaming and tag workflows are clunky or missing',
+      'Previewing and searching across large file sets is slow',
+    ],
+  };
+
+  const defaultSolution = {
+    headline: 'FinderPro gives you a real power file manager',
+    description: 'Work faster with dual panes, batch rename, tags, previews, and keyboard shortcuts tuned for developers and small teams.',
+  };
+
+  const featureList = [
+    { name: 'Dual-Pane View', description: 'Move and compare folders side-by-side without losing context.' },
+    { name: 'Batch Rename', description: 'Rename dozens of files with find/replace, prefixes, or sequences.' },
+    { name: 'Tags & Bookmarks', description: 'Organize critical folders with color tags and quick access.' },
+    { name: 'Instant Preview', description: 'Preview images, PDFs, audio, and code without opening extra apps.' },
+    { name: 'Drag & Drop', description: 'Drag files across panes and folders with confidence.' },
+    { name: 'Keyboard Shortcuts', description: 'Navigate, select, and act fast with command shortcuts.' },
+  ];
+
+  const problem = product.problem?.points?.length ? product.problem : defaultProblem;
+  const solution = product.solution?.description ? product.solution : defaultSolution;
+
   return (
     <div className="min-h-screen">
       {/* Nav */}
@@ -49,14 +75,14 @@ export default function LandingPage() {
       </section>
 
       {/* Problem */}
-      {product.problem && (
+      {problem && (
         <section className="border-t border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
           <div className="mx-auto max-w-6xl px-4 py-20">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center">
-              {product.problem.headline}
+              {problem.headline}
             </h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {product.problem.points?.map((point: string, i: number) => (
+              {problem.points?.map((point: string, i: number) => (
                 <div key={i} className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
                   <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,24 +98,24 @@ export default function LandingPage() {
       )}
 
       {/* Solution */}
-      {product.solution && (
+      {solution && (
         <section className="mx-auto max-w-6xl px-4 py-20">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center">
-            {product.solution.headline}
+            {solution.headline}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600 dark:text-gray-400">
-            {product.solution.description}
+            {solution.description}
           </p>
         </section>
       )}
 
       {/* Features */}
-      {product.features?.length > 0 && (
+      {(product.features?.length > 0 || featureList.length > 0) && (
         <section className="border-t border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
           <div className="mx-auto max-w-6xl px-4 py-20">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">Features</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {product.features.map((f: { name: string; description: string }, i: number) => (
+              {(product.features?.length ? product.features : featureList).map((f: { name: string; description: string }, i: number) => (
                 <div key={i} className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
                   <h3 className="font-semibold text-gray-900 dark:text-white">{f.name}</h3>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{f.description}</p>

@@ -23,7 +23,7 @@ export default function SignupPage() {
       if (result.error) {
         setError(result.error);
       } else {
-        router.push('/dashboard');
+        router.push('/app');
         router.refresh();
       }
     } catch {
